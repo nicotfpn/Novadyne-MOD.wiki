@@ -1,0 +1,21 @@
+[Início](https://github.com/nicotfpn/Novadyne-MOD/wiki/Home) · [Receitas](https://github.com/nicotfpn/Novadyne-MOD/wiki/receitas) · [Máquinas](https://github.com/nicotfpn/Novadyne-MOD/wiki/maquinas) · [Materiais](https://github.com/nicotfpn/Novadyne-MOD/wiki/materiais) · [Valves](https://github.com/nicotfpn/Novadyne-MOD/wiki/valves) · [Progressão](https://github.com/nicotfpn/Novadyne-MOD/wiki/progressao) · [Como testar](https://github.com/nicotfpn/Novadyne-MOD/wiki/testar)
+
+---
+
+# Como manter esta wiki
+
+A wiki é um conjunto de páginas Markdown neste repositório, acessível pelo GitHub sem publicar um site. O índice é `wiki/README.md`.
+
+## Atualizar
+
+```bash
+python -m pip install -r tools/wiki/requirements.txt
+python tools/wiki/generate.py
+python tools/wiki/generate.py --check
+```
+
+Use Linux com as fontes DejaVu Sans (`fonts-dejavu-core`). O gerador lê as receitas JSON, os itens registrados, nomes, texturas e constantes das máquinas. Processos especiais em Java têm uma descrição revisada em `tools/wiki/processes.json`; ao mudar essas classes, revise esse catálogo e atualize seus hashes de origem.
+
+O workflow **Wiki** confere fontes, páginas, imagens e links em cada mudança relevante. Se ele ficar vermelho após mudar uma receita, regenere a wiki e inclua os arquivos atualizados no commit. `--check` não altera arquivos e não acessa a rede.
+
+Imagens de craft e processo são diagramas gerados a partir de dados. Blocos e máquinas são desenhados em perspectiva a partir das texturas de suas faces; não são capturas do cliente Minecraft. Texturas vanilla e suas fontes estão em [créditos](https://raw.githubusercontent.com/nicotfpn/Novadyne-MOD/main/wiki/assets/vanilla/SOURCES.md).
